@@ -24,5 +24,10 @@ class Piloto(models.Model):
     categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
     escuderia = models.ForeignKey(Escuderia, on_delete=models.SET_NULL, null=True, blank=True)
 
+    # Datos sensibles (Solo visibles para Administrador en la API)
+    correo_privado = models.EmailField(blank=True, null=True)
+    telefono_personal = models.CharField(max_length=20, blank=True, null=True)
+    salario_anual = models.DecimalField(max_digits=12, decimal_places=2, blank=True, null=True, help_text="Dato financiero sensible")
+
     def __str__(self):
         return f"#{self.numero} - {self.nombre}"

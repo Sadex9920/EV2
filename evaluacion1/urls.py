@@ -21,6 +21,17 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import views as auth_views
 from core import views as core_views  # Importamos las vistas de recuperación de core
 from evaluacion1 import views as global_views
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from ufcApp.api_views import PeleadorViewSet, CombateViewSet
+from motogpApp.api_views import PilotoViewSet
+
+router = DefaultRouter()
+router.register(r'peleadores', PeleadorViewSet, basename='peleador')
+router.register(r'combates', CombateViewSet, basename='combate')
+router.register(r'pilotos', PilotoViewSet, basename='piloto')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -42,4 +53,15 @@ urlpatterns = [
     path('ufc/', include('ufcApp.urls')),
     path('motogp/', include('motogpApp.urls')),
     path('cuentas/', include('django.contrib.auth.urls')),
+
+    # Endpoints JWT (EV4)
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+
+    # Documentación Swagger / OpenAPI (EV4)
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+
+    # Endpoints API RESTful (EV4)
+    path('api/', include(router.urls)),
 ]
